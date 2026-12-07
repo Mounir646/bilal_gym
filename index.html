@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>بلال الجيم</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1d4ed8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="الجيم">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>🏋️ بلال الجيم</h1>
+  <p id="sub">المشتركين ديالك </p>
+</header>
+<main>
+  <div class="stats">
+    <div class="stat all"><b id="nAll">0</b>الكل</div>
+    <div class="stat ok"><b id="nOk">0</b>خدامين</div>
+    <div class="stat ko"><b id="nKo">0</b>سالاو</div>
+  </div>
+
+  <details class="card" id="formCard" open>
+    <summary>➕ مشترك جديد</summary>
+    <input id="name" placeholder="السمية" autocomplete="off">
+    <input id="phone" type="tel" inputmode="tel" placeholder="رقم التليفون">
+    <input id="cin" placeholder="رقم الكارت ناسيونال (CIN)" autocapitalize="characters">
+    <label for="date">تاريخ الدخول</label>
+    <input id="date" type="date">
+    <button class="main" id="add">زيد المشترك</button>
+  </details>
+
+  <input id="q" class="search" placeholder="🔍 قلب بالسمية، التليفون ولا CIN">
+  <div class="tabs">
+    <button class="tab on" data-f="all">الكل</button>
+    <button class="tab" data-f="ok">🟢 خدامين</button>
+    <button class="tab" data-f="ko">🔴 سالاو</button>
+  </div>
+  <div id="list"></div>
+  <button class="link" id="backup">⬇️ نسخة احتياطية (Backup)</button>
+</main>
+<div id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>

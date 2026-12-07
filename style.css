@@ -1,0 +1,48 @@
+:root{--bg:#f1f4f9;--card:#fff;--tx:#17202e;--mu:#6b7686;--bd:#e2e7ef;--ac:#2563eb;--gr:#16a34a;--grb:#dcfce7;--rd:#dc2626;--rdb:#fee2e2;--sh:0 2px 10px rgba(20,40,80,.07)}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1218;--card:#1a1f29;--tx:#eef1f6;--mu:#9aa4b4;--bd:#2a313d;--ac:#5b93ff;--gr:#4ade80;--grb:#12341f;--rd:#f87171;--rdb:#3b1717;--sh:none}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;padding-bottom:env(safe-area-inset-bottom,0)}
+header{background:linear-gradient(135deg,#1d4ed8,#7c3aed);color:#fff;padding:calc(env(safe-area-inset-top,0px) + 18px) 18px 54px}
+header h1{margin:0;font-size:22px}
+header p{margin:4px 0 0;opacity:.85;font-size:13px}
+main{max-width:640px;margin:-38px auto 0;padding:0 14px 30px}
+.stats{display:flex;gap:8px;margin-bottom:12px}
+.stat{flex:1;text-align:center;padding:12px 6px;border-radius:14px;font-size:12px;box-shadow:var(--sh);background:var(--card)}
+.stat b{display:block;font-size:24px}
+.stat.ok{background:var(--grb);color:var(--gr)}.stat.ko{background:var(--rdb);color:var(--rd)}
+.card{background:var(--card);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:var(--sh)}
+summary{font-weight:700;cursor:pointer;font-size:16px;margin-bottom:4px;list-style:none}
+summary::-webkit-details-marker{display:none}
+.card[open] summary{margin-bottom:12px}
+input{width:100%;padding:12px;margin-bottom:9px;border:1px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--tx);font-size:16px;font-family:inherit}
+input:focus{outline:2px solid var(--ac);border-color:transparent}
+label{font-size:13px;color:var(--mu);display:block;margin-bottom:4px}
+button{font-family:inherit;font-size:15px;border:0;border-radius:12px;padding:12px 14px;cursor:pointer;transition:transform .1s}
+button:active{transform:scale(.97)}
+.main{background:var(--ac);color:#fff;width:100%;font-weight:700}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tab{flex:1;background:var(--card);color:var(--mu);padding:9px 4px;font-size:13px;box-shadow:var(--sh)}
+.tab.on{background:var(--ac);color:#fff;font-weight:700}
+.m{background:var(--card);border-radius:16px;padding:14px;margin-bottom:10px;box-shadow:var(--sh);border-inline-start:6px solid var(--gr);animation:in .25s ease}
+.m.ko{border-inline-start-color:var(--rd)}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.top{display:flex;align-items:center;gap:10px}
+.av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--grb);color:var(--gr);flex:none}
+.ko .av{background:var(--rdb);color:var(--rd)}
+.who{flex:1;min-width:0}
+.nm{font-weight:700;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sm{font-size:12px;color:var(--mu);margin-top:2px}
+.tag{font-size:12px;padding:4px 10px;border-radius:99px;font-weight:700;white-space:nowrap;background:var(--grb);color:var(--gr)}
+.ko .tag{background:var(--rdb);color:var(--rd)}
+.bar{height:6px;border-radius:9px;background:var(--bd);margin:12px 0 8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gr);border-radius:9px}
+.ko .bar i{background:var(--rd)}
+.dates{font-size:12px;color:var(--mu);display:flex;justify-content:space-between}
+.act{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.act a,.act button{padding:10px 12px;font-size:14px;border-radius:10px;text-decoration:none;border:1px solid var(--bd);background:transparent;color:var(--tx)}
+.act .renew{background:var(--rd);color:#fff;border:0;flex:1;font-weight:700}
+.act .del{color:var(--mu)}
+.empty{text-align:center;color:var(--mu);padding:30px 10px}
+.link{background:none;color:var(--mu);width:100%;margin-top:10px;font-size:13px}
+#toast{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 20px);inset-inline:0;margin:auto;width:max-content;max-width:90%;background:#111827;color:#fff;padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s}
+#toast.show{opacity:1}
